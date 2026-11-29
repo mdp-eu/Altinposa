@@ -1,15 +1,26 @@
 # ALTIN POSA
 
-Sito vetrina aziendale dedicato alla posa di pavimenti, ceramiche e rivestimenti.
+Sito vetrina statico, in italiano, responsive. Dominio previsto: altinposa.it.
 
 ## Stato
-Prototipo in sviluppo, non approvato per la pubblicazione. Logo, fotografie autentiche, servizi specifici, area operativa e recapiti da confermare.
+Prototipo non pubblicato. Logo approvato: ALTIN POSA oro e argento su fondo bianco. Palette: antracite, oro, marmo. Le immagini concettuali non sono lavori realizzati.
 
-## Struttura
-- `index.html`: pagina principale
-- `style.css`: stile responsive
-- `images/`: futuro archivio delle fotografie dei lavori
+## File
+- index.html: homepage, servizi, metodo, portfolio, contatti.
+- style.css: design e layout responsive.
+- script.js: dati aziendali e contatti, galleria di progetti, gestione immagini.
+- favicon.svg: icona semplificata.
+- robots.txt e meta robots: indicizzazione disabilitata durante lo sviluppo.
 
-Dominio previsto: `altinposa.it`. Configurazione DNS e pubblicazione da eseguire dopo approvazione e verifica delle condizioni del servizio di hosting.
+## Asset da caricare nella radice del repository
+- logo-altin-posa.webp (logo approvato, ottimizzato)
+- hero-altin-posa.webp (visual concettuale)
+- interni-altin-posa.webp (visual concettuale)
 
-Per una preview locale, aprire `index.html` nel browser.
+## Prima della pubblicazione
+1. Caricare le immagini e verificare la resa in browser desktop e mobile.
+2. Inserire fotografie autorizzate dei lavori e relativi testi, recapiti e area di intervento in script.js; verificare i servizi e il metodo descritti.
+3. Inserire denominazione legale, partita IVA e informazioni obbligatorie; valutare informativa privacy e altri adempimenti applicabili.
+4. Verificare idoneità dell'hosting alle condizioni d'uso, configurare dominio, DNS e HTTPS preservando i record della posta Aruba.
+5. Rimuovere noindex e aggiornare robots.txt, aggiungere sitemap e canonical quando il dominio definitivo è attivo.
+6. Ottenere approvazione finale prima di pubblicare.
