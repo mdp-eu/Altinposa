@@ -13,16 +13,3 @@ const details=[business.legalName,business.location,business.vat?'P. IVA '+busin
 if(details.length)document.querySelector('#business-details').textContent=details.join(' · ');
 if(projects.length){document.querySelector('#lavori').hidden=false;document.querySelector('#portfolio-nav').hidden=false;const gallery=document.querySelector('#gallery');gallery.replaceChildren();projects.forEach(p=>{const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.src=p.src;img.alt=p.alt;img.loading='lazy';cap.textContent=p.title;fig.append(img,cap);gallery.append(fig)})}
 
-const form=document.querySelector('#quote-form');
-if(form){
-  form.querySelector('button[type=submit]').disabled=false;
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    if(!form.reportValidity())return;
-    const value=id=>document.getElementById(id).value.trim();
-    const lines=['Buongiorno, vorrei richiedere un preventivo ad ALTIN POSA.','Lavorazione: '+value('job'),'Comune: '+value('town')];
-    if(value('sqm'))lines.push('Superficie indicativa: '+value('sqm')+' m²');
-    if(value('notes'))lines.push('Dettagli: '+value('notes'));
-    window.location.assign('https://wa.me/'+business.whatsapp+'?text='+encodeURIComponent(lines.join('\n')));
-  });
-}
