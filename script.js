@@ -11,7 +11,7 @@ if(business.email)addLink(business.email,'mailto:'+business.email);
 if(links.children.length||business.area)document.querySelector('#contact-status').textContent=business.area||'Contattaci per informazioni.';
 const details=[business.legalName,business.location,business.vat?'P. IVA '+business.vat:''].filter(Boolean);
 if(details.length)document.querySelector('#business-details').textContent=details.join(' · ');
-if(projects.length){document.querySelector('#lavori').hidden=false;const gallery=document.querySelector('#gallery');gallery.replaceChildren();projects.forEach(p=>{const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.src=p.src;img.alt=p.alt;img.loading='lazy';cap.textContent=p.title;fig.append(img,cap);gallery.append(fig)})}
+if(projects.length){document.querySelector('#lavori').hidden=false;document.querySelector('#portfolio-nav').hidden=false;const gallery=document.querySelector('#gallery');gallery.replaceChildren();projects.forEach(p=>{const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.src=p.src;img.alt=p.alt;img.loading='lazy';cap.textContent=p.title;fig.append(img,cap);gallery.append(fig)})}
 
 const form=document.querySelector('#quote-form');
 if(form){
