@@ -6,7 +6,8 @@ Sito statico HTML/CSS/JavaScript pubblicato con GitHub Pages dal branch `main`, 
 
 ## Contenuti
 - Servizi di posa di pavimenti, rivestimenti e piastrelle.
-- Sede a Savignano sul Rubicone (FC); province di Forlì-Cesena, Rimini e Ravenna.
+- Sede a Montiano (FC); province di Forlì-Cesena, Rimini e Ravenna.
+- P. IVA: 04796910406. Email: info@altinposa.it.
 - Telefono e WhatsApp: +39 331 859 7181.
 - 30 fotografie originali fornite per il progetto, comprese fasi di lavorazione.
 - Galleria con filtri, ingrandimento, navigazione da tastiera e caricamento differito.
