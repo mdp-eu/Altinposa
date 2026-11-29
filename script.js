@@ -1,15 +1,73 @@
 'use strict';
-document.querySelectorAll('[data-asset]').forEach(img=>{const ready=()=>{if(img.naturalWidth>0)img.classList.add('asset-ready')};img.addEventListener('load',ready);if(img.dataset.src){img.src=img.dataset.src}if(img.complete)ready()});
-/* Inserire soltanto dati verificati e autorizzati alla pubblicazione. */
-const business={phone:'+39 331 859 7181',whatsapp:'393318597181',email:'',area:'Con sede a Savignano sul Rubicone (FC), operiamo nelle province di Forlì-Cesena, Rimini e Ravenna.',location:'Savignano sul Rubicone (FC)',legalName:'',vat:''};
-const projects=[]; // {src:'foto-01.webp',alt:'Descrizione della foto',title:'Titolo del progetto'}
-const links=document.querySelector('#contact-links');
-function addLink(label,href){const a=document.createElement('a');a.textContent=label;a.href=href;links.append(a)}
-if(business.phone&&!links.querySelector('a[href^="tel:"]'))addLink('Telefono: '+business.phone,'tel:'+business.phone.replace(/[^+0-9]/g,''));
-if(business.whatsapp&&!links.querySelector('a[href^="https://wa.me/"]'))addLink('Scrivici su WhatsApp','https://wa.me/'+business.whatsapp.replace(/[^0-9]/g,''));
-if(business.email)addLink(business.email,'mailto:'+business.email);
-if(links.children.length||business.area)document.querySelector('#contact-status').textContent=business.area||'Contattaci per informazioni.';
-const details=[business.legalName,business.location,business.vat?'P. IVA '+business.vat:''].filter(Boolean);
-if(details.length)document.querySelector('#business-details').textContent=details.join(' · ');
-if(projects.length){document.querySelector('#lavori').hidden=false;document.querySelector('#portfolio-nav').hidden=false;const gallery=document.querySelector('#gallery');gallery.replaceChildren();projects.forEach(p=>{const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.src=p.src;img.alt=p.alt;img.loading='lazy';cap.textContent=p.title;fig.append(img,cap);gallery.append(fig)})}
-
+const gallery = document.querySelector('#gallery');
+const cards = Array.from(gallery.querySelectorAll('figure'));
+const filterBar = document.querySelector('.gallery-filters');
+const filters = Array.from(filterBar.querySelectorAll('button'));
+const more = document.querySelector('.gallery-more');
+const count = document.querySelector('#gallery-count');
+let category = 'tutti';
+let expanded = false;
+function matchingCards() {
+  return cards.filter(card => category === 'tutti' || card.dataset.category === category);
+}
+function renderGallery() {
+  const matches = matchingCards();
+  const visible = new Set(expanded ? matches : matches.slice(0, 9));
+  cards.forEach(card => { card.hidden = !visible.has(card); });
+  count.textContent = visible.size + ' di ' + matches.length + ' fotografie';
+  more.hidden = expanded || matches.length <= 9;
+  more.textContent = 'Mostra tutte le ' + matches.length + ' fotografie';
+  filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+}
+filterBar.hidden = false;
+filters.forEach(button => button.addEventListener('click', () => {
+  category = button.dataset.filter;
+  expanded = false;
+  renderGallery();
+}));
+more.addEventListener('click', () => {
+  expanded = true;
+  renderGallery();
+  const tenth = matchingCards()[9];
+  if (tenth) tenth.querySelector('a').focus({preventScroll: true});
+});
+renderGallery();
+const dialog = document.querySelector('.lightbox');
+if (typeof dialog.showModal === 'function') {
+  const image = dialog.querySelector('.lightbox-image');
+  const caption = dialog.querySelector('#lightbox-caption');
+  const position = dialog.querySelector('#lightbox-position');
+  let active = 0;
+  let opener = null;
+  function showPhoto(index) {
+    const matches = matchingCards();
+    active = (index + matches.length) % matches.length;
+    const card = matches[active];
+    image.src = card.querySelector('a').href;
+    image.alt = card.querySelector('img').alt;
+    caption.textContent = card.querySelector('h3').textContent;
+    position.textContent = (active + 1) + ' / ' + matches.length;
+  }
+  gallery.addEventListener('click', event => {
+    const link = event.target.closest('.photo-link');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    showPhoto(matchingCards().indexOf(link.closest('figure')));
+    dialog.showModal();
+    document.body.classList.add('photo-is-open');
+  });
+  dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.lightbox-prev').addEventListener('click', () => showPhoto(active - 1));
+  dialog.querySelector('.lightbox-next').addEventListener('click', () => showPhoto(active + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showPhoto(active - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showPhoto(active + 1); }
+  });
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    document.body.classList.remove('photo-is-open');
+    image.removeAttribute('src');
+    if (opener) opener.focus({preventScroll: true});
+  });
+}
